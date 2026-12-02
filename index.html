@@ -1,458 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <title>RL Infinity Export</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parees Exim | Indian Agri Exporter – Pomegranate, Spices & Onion</title>
+<meta name="description" content="Parees Exim exports premium Indian Pomegranate, Turmeric, Red Chilli, Ginger, Red Onion and White Onion to global buyers.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+:root{--green:#2c3e1f;--green2:#3f5a2c;--gold:#b38924;--gold2:#dfb74c;--cream:#f5f0e8;--card:#fff;--text:#1a1a1a;--muted:#5a5a5a;--line:#e8e0d0}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:#fff;color:var(--text);line-height:1.6}
+img{max-width:100%}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:70px 0}
+.alt{background:var(--cream)}
+.title{font-size:26px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.title+.bar{width:50px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:18px}
+.lead{color:var(--muted);max-width:700px;margin-bottom:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:30px;font-weight:600;font-size:14px;border:0;cursor:pointer;transition:.2s}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff}
+.btn-wa{background:#25d366;color:#fff}
+.btn-line{border:2px solid #fff;color:#fff;background:transparent}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:700;font-size:20px;color:var(--green)}
+.brand span{color:var(--gold)}
+.menu{display:flex;gap:26px;font-size:14px;font-weight:500}
+.menu a:hover{color:var(--gold)}
+.burger{display:none;background:none;border:0;font-size:22px;color:var(--green);cursor:pointer}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,rgba(44,62,31,.95),rgba(63,90,44,.9)),var(--green);color:#fff;padding:100px 0 90px;text-align:center}
+.hero h1{font-size:44px;line-height:1.2;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{max-width:640px;margin:0 auto 30px;opacity:.92}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.trust{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-top:44px;font-size:14px;opacity:.9}
+.trust i{color:var(--gold2);margin-right:6px}
+
+/* GRIDS & CARDS */
+.grid{display:grid;gap:24px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 3px 14px rgba(44,62,31,.06)}
+.card h3{color:var(--green);font-size:17px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14px}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--cream);color:var(--gold);display:grid;place-items:center;font-size:20px;margin-bottom:14px}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.about p{color:var(--muted);margin-bottom:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{background:var(--green);color:#fff;border-radius:16px;padding:24px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--gold2)}
+.stat span{font-size:13px;opacity:.85}
+
+/* PRODUCT CARDS */
+.pcard{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 3px 14px rgba(44,62,31,.07);transition:.25s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(44,62,31,.15)}
+.pimg{height:170px;display:grid;place-items:center;font-size:62px;color:rgba(255,255,255,.92)}
+.pbody{padding:22px;flex:1;display:flex;flex-direction:column}
+.pbody h3{color:var(--green);margin-bottom:4px}
+.pbody p{color:var(--muted);font-size:14px;margin-bottom:14px;flex:1}
+.pbody .more{color:var(--gold);font-weight:600;font-size:14px}
+.c-pom{background:linear-gradient(135deg,#a4122b,#6e0a1c)}
+.c-spi{background:linear-gradient(135deg,#e08a1e,#b4561a)}
+.c-oni{background:linear-gradient(135deg,#8e4a8f,#5a2d63)}
+
+/* PRODUCT PAGE */
+#product-view{display:none}
+.phero{color:#fff;padding:70px 0 60px}
+.phero h1{font-size:38px}
+.phero p{max-width:600px;opacity:.92}
+.crumb{font-size:13px;margin-bottom:14px;opacity:.85}
+.crumb a:hover{text-decoration:underline}
+.item{display:grid;grid-template-columns:240px 1fr;gap:28px;margin-bottom:26px;align-items:center}
+.item .pimg{height:200px;border-radius:14px}
+.item h2{color:var(--green);font-size:22px}
+.item .tag{color:var(--gold);font-weight:600;font-size:13px;margin-bottom:10px}
+.spec{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 16px}
+.spec td{padding:8px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+.spec td:first-child{width:38%;font-weight:600;color:var(--green)}
+.more-nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.more-nav a{padding:9px 20px;border-radius:30px;border:1px solid var(--gold);color:var(--gold);font-size:14px;font-weight:500}
+.more-nav a:hover{background:var(--gold);color:#fff}
+
+/* QUALITY / MARKETS */
+.steps{counter-reset:s}
+.steps .card{position:relative;padding-top:38px}
+.steps .card::before{counter-increment:s;content:"0" counter(s);position:absolute;top:10px;right:18px;font-size:30px;font-weight:700;color:var(--cream)}
+.pack{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pack span{background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 18px;font-size:13px;font-weight:500;color:var(--green)}
+.pack span i{color:var(--gold);margin-right:6px}
+.region h3 i{color:var(--gold);margin-right:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{background:var(--cream);border-radius:20px;padding:4px 14px;font-size:13px;color:var(--green)}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:34px}
+.cinfo{background:var(--green);color:#fff;border-radius:18px;padding:32px}
+.cinfo h3{margin-bottom:14px;color:var(--gold2)}
+.cinfo p{margin-bottom:14px;font-size:14px;opacity:.92}
+.cinfo i{width:22px;color:var(--gold2)}
+form.card{display:grid;gap:14px}
+.fc{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fafafa;outline:0}
+.fc:focus{border-color:var(--gold);background:#fff}
+textarea.fc{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+footer{background:var(--green);color:#fff;text-align:center;padding:22px;font-size:13px}
+.wa-float{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:60}
+
+@media(max-width:860px){
+  .g3,.g4,.about,.contact{grid-template-columns:1fr}
+  .g4{grid-template-columns:1fr 1fr}
+  .item{grid-template-columns:1fr}
+  .hero h1{font-size:32px}
+  .burger{display:block}
+  .menu{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;gap:0;box-shadow:0 8px 14px rgba(0,0,0,.1)}
+  .menu.open{display:flex}
+  .menu a{padding:14px 20px;border-top:1px solid var(--line)}
+  section{padding:50px 0}
+}
+@media(max-width:480px){.g4,.row2{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
-    <div class="mobile-container">
-        
-        <!-- ================= HOME VIEW ================= -->
-        <div id="home-view" class="view active">
-
-            <!-- HEADER (used by both mobile & PC) -->
-            <header class="header">
-                <div class="logo-placeholder">
-                    <img src="https://i.ibb.co/5XRb45hj/e58d2945-d553-4590-b44e-c29bb1f6b10f.jpg" alt="RL Infinity Logo">
-                </div>
-                <!-- PC: title + desc wrapped for grid placement -->
-                <div class="pc-title-block">
-                    <h1 class="hero-title">RL Infinity Export</h1>
-                    <p class="hero-desc">
-                        We are trusted name in the global agri-export market. We source premium quality Rice, Onion, &amp; Coconut from India's finest regions and deliver them to buyers worldwide.
-                    </p>
-                </div>
-                <!-- PC: hero rice image right side — hidden on mobile via CSS -->
-                <img class="pc-hero-img" src="https://i.ibb.co/Y4KxBcjL/IMG-0854.jpg" alt="Rice Export" style="display:none;">
-            </header>
-
-            <!-- PC TRUST BAR — hidden on mobile -->
-            <div class="pc-trust-bar" style="display:none;">
-                <span><i class="fa-solid fa-shield-halved"></i> Trusted Exporter</span>
-                <span><i class="fa-solid fa-earth-asia"></i> Worldwide Delivery</span>
-                <span><i class="fa-solid fa-certificate"></i> Quality Assured</span>
-            </div>
-
-            <!-- PC MAIN BODY — 2-col grid, hidden on mobile -->
-            <div class="pc-main-body" style="display:none;">
-
-                <!-- LEFT: Products -->
-                <div class="pc-left-col">
-                    <div class="pc-section-header">
-                        <div class="pc-section-icon"><i class="fa-solid fa-box-open"></i></div>
-                        <span class="pc-section-title">Our Products</span>
-                    </div>
-
-                    <div class="pc-product-grid">
-                        <div class="pc-product-card" onclick="openDetails('Onion', 'https://i.ibb.co/xKjWKqGy/IMG-0674.jpg')">
-                            <img src="https://i.ibb.co/xKjWKqGy/IMG-0674.jpg" alt="Onion" class="pc-product-img">
-                            <div class="pc-product-footer">
-                                <div class="pc-product-name-area">
-                                    <div class="pc-product-icon"><i class="fa-solid fa-circle-dot"></i></div>
-                                    <span class="pc-product-label">Onion</span>
-                                </div>
-                                <i class="fa-solid fa-arrow-right-long pc-product-arrow"></i>
-                            </div>
-                        </div>
-
-                        <div class="pc-product-card" onclick="openDetails('Coconut', 'https://i.ibb.co/FbfSYcMm/a1255e38-58e8-4c4b-a71f-cbbdfe64ee1e.jpg')">
-                            <img src="https://i.ibb.co/YTbvtR7z/a1255e38-58e8-4c4b-a71f-cbbdfe64ee1e.jpg" alt="Coconut" class="pc-product-img">
-                            <div class="pc-product-footer">
-                                <div class="pc-product-name-area">
-                                    <div class="pc-product-icon"><i class="fa-solid fa-leaf"></i></div>
-                                    <span class="pc-product-label">Coconut</span>
-                                </div>
-                                <i class="fa-solid fa-arrow-right-long pc-product-arrow"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tagline bar -->
-                    <div class="pc-tagline-bar">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>Premium Quality <span class="tagline-dots">•</span> Ethical Sourcing <span class="tagline-dots">•</span> Global Delivery</span>
-                    </div>
-                </div>
-
-                <!-- RIGHT: Form + Social -->
-                <div class="pc-right-col">
-                    <div class="pc-section-header">
-                        <div class="pc-section-icon"><i class="fa-solid fa-envelope"></i></div>
-                        <span class="pc-section-title">Get In Touch</span>
-                    </div>
-
-                    <div class="pc-form-card">
-                        <form id="contact-form-pc" action="https://api.web3forms.com/submit" method="POST" class="pc-form-grid">
-                            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
-                            <input type="checkbox" name="botcheck" style="display:none;">
-
-                            <input type="text" name="name" class="form-control" placeholder="Name" required>
-                            <input type="email" name="email" class="form-control" placeholder="Email" required>
-                            <input type="text" name="subject" class="form-control pc-field-full" placeholder="Subject" required>
-                            <textarea name="requirement" class="form-control pc-field-full" placeholder="Your requirement..." required></textarea>
-                            <button type="submit" class="pc-submit-btn">
-                                <i class="fa-solid fa-paper-plane"></i> SUBMIT
-                            </button>
-                        </form>
-                    </div>
-
-                    <div class="pc-social-card">
-                        <div class="pc-social-label">Contact Us</div>
-                        <div class="pc-social-row">
-                            <a href="https://x.com/rlinfinityexp?s=11" target="_blank" rel="noopener noreferrer" class="pc-social-icon" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-                            <a href="https://www.facebook.com/p/RL-Infinity-61591901036502" target="_blank" rel="noopener noreferrer" class="pc-social-icon" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
-                            <a href="https://www.instagram.com/rl.infiity.exports?igsh=MXdiZHF0cmt6emdrYg==" target="_blank" rel="noopener noreferrer" class="pc-social-icon" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                            <a href="https://wa.me/919096376365" target="_blank" rel="noopener noreferrer" class="pc-social-icon" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                            <a href="https://in.linkedin.com/in/rl-infinity-export-undefined-6525b2422" target="_blank" rel="noopener noreferrer" class="pc-social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- PC FOOTER BAR -->
-            <div class="pc-footer-bar" style="display:none;">
-                <span><i class="fa-solid fa-shield-halved"></i> Trusted Exporter</span>
-                <span class="footer-sep">|</span>
-                <span><i class="fa-solid fa-earth-asia"></i> Worldwide Delivery</span>
-                <span class="footer-sep">|</span>
-                <span><i class="fa-solid fa-award"></i> Quality Assured</span>
-            </div>
-
-            <!-- MOBILE-ONLY SECTIONS (hidden on PC via CSS) -->
-            <section class="products-section">
-                <h2 class="section-title">Our Products</h2>
-                <div class="product-list">
-                    <div class="product-card" onclick="openDetails('Onion', 'https://i.ibb.co/xKjWKqGy/IMG-0674.jpg')">
-                        <div class="product-image-container">
-                            <img src="https://i.ibb.co/xKjWKqGy/IMG-0674.jpg" alt="Fresh Onions" class="product-image">
-                        </div>
-                        <div class="product-info">
-                            <button class="product-name-btn">Onion</button>
-                            <i class="fa-solid fa-arrow-right-long arrow-icon"></i>
-                        </div>
-                    </div>
-                    <div class="product-card" onclick="openDetails('Coconut', 'https://i.ibb.co/Jw9LSNHW/IMG-0677.jpg')">
-                        <div class="product-image-container">
-                            <img src="https://i.ibb.co/Jw9LSNHW/IMG-0677.jpg" alt="Coconuts" class="product-image">
-                        </div>
-                        <div class="product-info">
-                            <button class="product-name-btn">Coconut</button>
-                            <i class="fa-solid fa-arrow-right-long arrow-icon"></i>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="form-section">
-                <h2 class="section-title">Get In Touch</h2>
-                <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="contact-form">
-                    <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
-                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-                    <input type="text" name="name" class="form-control" placeholder="Name" required>
-                    <input type="email" name="email" class="form-control" placeholder="Email" required>
-                    <input type="text" name="subject" class="form-control" placeholder="Subject" required>
-                    <textarea name="requirement" class="form-control" placeholder="Your requirement..." required></textarea>
-                    <button type="submit" class="submit-btn">Submit</button>
-                </form>
-                <div class="contact-us-section" style="position: relative; z-index: 9999; pointer-events: auto;">
-                    <h4>Contact Us</h4>
-                    <div class="social-icons">
-                        <a href="https://x.com/rlinfinityexp?s=11" target="_blank" rel="noopener noreferrer" title="Twitter" class="social-link" style="position: relative; z-index: 10000;"><i class="fa-brands fa-x-twitter"></i></a>
-                        <a href="https://www.facebook.com/p/RL-Infinity-61591901036502" target="_blank" rel="noopener noreferrer" title="Facebook" class="social-link" style="position: relative; z-index: 10000;"><i class="fa-brands fa-facebook"></i></a>
-                        <a href="https://www.instagram.com/rl.infiity.exports?igsh=MXdiZHF0cmt6emdrYg==" target="_blank" rel="noopener noreferrer" title="Instagram" class="social-link" style="position: relative; z-index: 10000;"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://wa.me/919096376365" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="social-link" style="position: relative; z-index: 10000;"><i class="fa-brands fa-whatsapp"></i></a>
-                        <a href="https://in.linkedin.com/in/rl-infinity-export-undefined-6525b2422" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="social-link" style="position: relative; z-index: 10000;"><i class="fa-brands fa-linkedin"></i></a>
-                    </div>
-                </div>
-            </section>
-
-        </div>
-
-        <!-- ================= DETAIL VIEW ================= -->
-        <div id="detail-view" class="view">
-
-            <!-- PC-ONLY: same site header as home page (hidden on mobile) -->
-            <div class="detail-top-header">
-                <header class="header">
-                    <div class="logo-placeholder">
-                        <img src="https://i.ibb.co/5XRb45hj/e58d2945-d553-4590-b44e-c29bb1f6b10f.jpg" alt="RL Infinity Logo">
-                    </div>
-                    <div class="pc-title-block">
-                        <h1 class="hero-title">RL Infinity Export</h1>
-                        <p class="hero-desc">
-                            We are trusted name in the global agri-export market. We source premium quality Rice, Onion, &amp; Coconut from India's finest regions and deliver them to buyers worldwide.
-                        </p>
-                    </div>
-                    <img class="pc-hero-img" src="https://i.ibb.co/Y4KxBcjL/IMG-0854.jpg" alt="Rice Export">
-                </header>
-                <div class="pc-trust-bar">
-                    <span><i class="fa-solid fa-shield-halved"></i> Trusted Exporter</span>
-                    <span><i class="fa-solid fa-earth-asia"></i> Worldwide Delivery</span>
-                    <span><i class="fa-solid fa-certificate"></i> Quality Assured</span>
-                </div>
-            </div>
-
-            <div class="detail-body">
-                <div class="detail-header">
-                    <button class="back-btn" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i></button>
-                    <img id="detail-product-img" src="" alt="Selected Product" class="detail-hero-image">
-                </div>
-
-                <div class="detail-content">
-                    <h2 id="detail-product-name" class="detail-product-title">Product Name</h2>
-                    <hr class="divider">
-                    <p class="meta-info">Minimum Order Quantity : <span>26 MT</span></p>
-
-                    <div class="selection-group">
-                        <h3 class="group-title">Available Bag Size</h3>
-                        <div class="options-grid" id="size-options">
-                            <button class="option-button" onclick="selectOption(this, 'size')">1kg</button>
-                            <button class="option-button" onclick="selectOption(this, 'size')">5kg</button>
-                            <button class="option-button" onclick="selectOption(this, 'size')">10kg</button>
-                            <button class="option-button" onclick="selectOption(this, 'size')">25kg</button>
-                            <button class="option-button" onclick="selectOption(this, 'size')">50kg</button>
-                        </div>
-                    </div>
-
-                    <!-- ================= CUSTOM QUANTITY SECTION ================= -->
-                    <div class="selection-group" id="custom-qty-group">
-                        <h3 class="group-title">Custom Quantity</h3>
-                        <div class="options-grid">
-                            <button class="option-button" id="custom-qty-btn" onclick="toggleCustomQty(this)">Enter Custom Quantity</button>
-                        </div>
-                        <div class="custom-qty-wrap" id="custom-qty-wrap" style="display:none;">
-<input type="text" id="custom-qty-value" class="custom-qty-input" inputmode="decimal" placeholder="Enter quantity" autocomplete="off" onclick="this.focus()">                            <select id="custom-qty-unit" class="custom-qty-unit">
-                                <option value="MT">MT</option>
-                                <option value="kg">kg</option>
-                            </select>
-                        </div>
-                    </div>
-                    <!-- ================= END CUSTOM QUANTITY SECTION ================= -->
-
-                    <div class="selection-group">
-                        <h3 class="group-title">Available Bag Type</h3>
-                        <div class="options-grid" id="type-options">
-                            <button class="option-button" onclick="selectOption(this, 'type')">PP</button>
-                            <button class="option-button" onclick="selectOption(this, 'type')">Plastic</button>
-                            <button class="option-button" onclick="selectOption(this, 'type')">Jute</button>
-                            <button class="option-button" onclick="selectOption(this, 'type')">Gunny</button>
-                            <button class="option-button" onclick="selectOption(this, 'type')">Non-Woven</button>
-                        </div>
-                    </div>
-
-                                    </div>
-
-                <div class="action-container">
-                    <button class="next-btn" onclick="handleNext()">Next</button>
-                </div>
-
-                <div class="product-description">
-                    <p id="detail-product-desc"></p>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= BOOKING DETAILS VIEW ================= -->
-        <div id="booking-view" class="view">
-
-            <!-- MOBILE navbar (hidden on PC) -->
-            <div class="booking-navbar booking-mobile-navbar">
-                <button class="nav-close-btn" onclick="goBackToDetails()"><i class="fa-solid fa-xmark"></i></button>
-                <span class="nav-title">booking-details</span>
-                <i class="fa-solid fa-ellipsis nav-more-icon"></i>
-            </div>
-
-            <!-- PC TOP BAR (hidden on mobile) -->
-            <div class="bk-pc-topbar">
-                <button class="bk-back-btn" onclick="goBackToDetails()">
-                    <i class="fa-solid fa-arrow-left"></i> Back
-                </button>
-                <div class="bk-pc-title-block">
-                    <div class="bk-wheat-icon"><i class="fa-solid fa-seedling"></i></div>
-                    <h2 class="bk-pc-title">Booking Details</h2>
-                    <p class="bk-pc-subtitle">Please provide your contact information to confirm your order</p>
-                </div>
-                <div class="bk-secure-badge">
-                    <i class="fa-solid fa-shield-halved"></i> Your data is secure
-                </div>
-            </div>
-
-            <!-- MAIN CONTENT (mobile keeps original flow, PC goes 2-col) -->
-            <div class="booking-content-container">
-
-                <!-- LEFT: Summary Card -->
-                <div class="summary-card">
-                    <!-- PC: product image inside summary card -->
-                    <div class="bk-summary-header">
-                        <i class="fa-solid fa-bag-shopping"></i>
-                        <span>Your Order Summary</span>
-                    </div>
-                    <div class="bk-product-img-wrap">
-                        <img id="bk-product-img" src="" alt="Product" class="bk-product-img">
-                    </div>
-
-                    <!-- Summary rows with icons -->
-                    <div class="bk-summary-rows">
-                        <div class="bk-summary-row">
-                            <div class="bk-row-icon"><i class="fa-solid fa-seedling"></i></div>
-                            <div class="bk-row-text">
-                                <span class="bk-row-label">Product</span>
-                                <span class="bk-row-value" id="summary-product">—</span>
-                            </div>
-                        </div>
-
-                        <div class="bk-summary-row">
-                            <div class="bk-row-icon"><i class="fa-solid fa-weight-hanging"></i></div>
-                            <div class="bk-row-text">
-                                <span class="bk-row-label">Weight</span>
-                                <span class="bk-row-value"><span id="summary-weight">—</span> <span class="bk-selected-tag">(Selected)</span></span>
-                            </div>
-                        </div>
-
-                        <div class="bk-summary-row">
-                            <div class="bk-row-icon"><i class="fa-solid fa-bag-shopping"></i></div>
-                            <div class="bk-row-text">
-                                <span class="bk-row-label">Bag Type</span>
-                                <span class="bk-row-value"><span id="summary-type">—</span> <span class="bk-selected-tag">Bag (Selected)</span></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Thank you note -->
-                    <div class="bk-thankyou-note">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span id="bk-thankyou-text">Thank you for choosing quality products from us!</span>
-                    </div>
-
-                    <!-- MOBILE ONLY: simple text summary (hidden on PC) -->
-                    <div class="mobile-summary-items">
-                        <div class="summary-item"><strong>Product: </strong><span id="mob-summary-product"></span></div>
-                        <div class="summary-item"><strong>Weight: </strong><span id="mob-summary-weight"></span> (Selected)</div>
-                        <div class="summary-item"><strong>Bag Type: </strong><span id="mob-summary-type"></span> Bag (Selected)</div>
-                    </div>
-                </div>
-
-                <!-- MOBILE ONLY: Contact form shown directly (hidden on PC) -->
-                <div class="mobile-contact-section">
-                    <h3 class="contact-header">Contact Information</h3>
-                    <form id="booking-form-mobile" action="https://api.web3forms.com/submit" method="POST" class="booking-form">
-                        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
-                        <input type="hidden" name="chosen_product" id="mob-hidden-product">
-                        <input type="hidden" name="chosen_size" id="mob-hidden-size">
-                        <input type="hidden" name="chosen_type" id="mob-hidden-type">
-                        <div class="form-group">
-                            <label class="form-label">Full name</label>
-                            <input type="text" name="full_name" class="booking-input" placeholder="Your name" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Which country are you located in?</label>
-                            <div class="country-select-wrapper">
-                                <input type="text" id="country-input-mob" name="country" class="booking-input" placeholder="Select or type country..." required>
-                                <div class="dropdown-trigger" onclick="openCountryModal(event)">
-                                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Phone number</label>
-                            <div class="phone-input-wrapper">
-                                <select id="phone-code-mob" name="phone_code" class="phone-code-select"></select>
-                                <input type="tel" id="phone-number-mob" name="phone_number" class="booking-input phone-number-input" placeholder="Phone number" required>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Email <span class="optional-tag">(optional)</span></label>
-                            <input type="email" name="email" class="booking-input" placeholder="you@email.com">
-                        </div>
-                        <button type="submit" class="submit-booking-btn">Submit</button>
-                    </form>
-                </div>
-
-                <!-- PC RIGHT: Contact Form -->
-                <div class="bk-form-side">
-                    <div class="bk-contact-header">
-                        <div class="bk-contact-icon"><i class="fa-solid fa-user"></i></div>
-                        <div>
-                            <h3 class="bk-contact-title">Contact Information</h3>
-                            <div class="bk-contact-underline"></div>
-                        </div>
-                    </div>
-
-                    <form id="booking-form" action="https://api.web3forms.com/submit" method="POST" class="booking-form">
-                        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
-                        <input type="hidden" name="chosen_product" id="hidden-product">
-                        <input type="hidden" name="chosen_size" id="hidden-size">
-                        <input type="hidden" name="chosen_type" id="hidden-type">
-
-                        <div class="form-group">
-                            <label class="form-label">
-                                <i class="fa-regular fa-user bk-label-icon"></i> Full Name
-                            </label>
-                            <input type="text" name="full_name" class="booking-input" placeholder="Your name" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label">
-                                <i class="fa-solid fa-earth-asia bk-label-icon"></i> Which country are you located in?
-                            </label>
-                            <div class="country-select-wrapper">
-                                <input type="text" id="country-input" name="country" class="booking-input" placeholder="Select or type country..." required>
-                                <div class="dropdown-trigger" onclick="openCountryModal(event)">
-                                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label">
-                                <i class="fa-solid fa-phone bk-label-icon"></i> Phone Number
-                            </label>
-                            <div class="phone-input-wrapper">
-                                <select id="phone-code" name="phone_code" class="phone-code-select"></select>
-                                <input type="tel" id="phone-number" name="phone_number" class="booking-input phone-number-input" placeholder="Phone number" required>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label">
-                                <i class="fa-regular fa-envelope bk-label-icon"></i> Email <span class="optional-tag">(Optional)</span>
-                            </label>
-                            <input type="email" name="email" class="booking-input" placeholder="you@email.com">
-                        </div>
-
-                        <button type="submit" class="submit-booking-btn">
-                            Submit <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </form>
-                </div>
-            </div>
-
-            <!-- PC Bottom wave decoration -->
-            <div class="bk-pc-footer-wave"></div>
-        </div>
-
-        <!-- ================= COUNTRY MODAL ================= -->
-        <div class="modal-overlay" id="modal-overlay" onclick="closeCountryModal()"></div>
-        <div class="country-modal" id="country-modal">
-            <div class="country-modal-header">
-                <span class="country-modal-title">Select Your Country</span>
-                <button class="country-modal-close" onclick="closeCountryModal()"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="country-search-box">
-                <input type="text" id="country-search" class="country-search-input" placeholder="Search / Type country name..." oninput="filterCountries()">
-            </div>
-            <div class="country-list" id="country-list">
-            </div>
-        </div>
-
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="wrap">
+    <a href="#home" class="brand">Parees <span>Exim</span></a>
+    <button class="burger" id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="menu" id="menu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#quality">Quality &amp; Packaging</a>
+      <a href="#markets">Export Markets</a>
+      <a href="#contact">Contact</a>
     </div>
+  </div>
+</nav>
 
-    <!-- JS Link -->
-    <script src="script.js"></script>
+<!-- ============ HOME (all single-page sections) ============ -->
+<main id="home-view">
+
+  <!-- 1) PREMIUM HOMEPAGE -->
+  <header class="hero" id="home">
+    <div class="wrap">
+      <h1>Farm-Fresh Indian Produce,<br><em>Exported to the World</em></h1>
+      <p>Parees Exim supplies premium Pomegranate, Spices and Onions sourced from India's finest growing regions — graded, packed and shipped to buyers worldwide.</p>
+      <div class="cta">
+        <a href="#products" class="btn btn-gold"><i class="fa-solid fa-box-open"></i> View Products</a>
+        <a href="#contact" class="btn btn-line"><i class="fa-brands fa-whatsapp"></i> Get a Quote</a>
+      </div>
+      <div class="trust">
+        <span><i class="fa-solid fa-shield-halved"></i>Trusted Exporter</span>
+        <span><i class="fa-solid fa-certificate"></i>Quality Assured</span>
+        <span><i class="fa-solid fa-earth-asia"></i>Worldwide Delivery</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2 class="title">Why Parees Exim</h2><div class="bar"></div>
+      <div class="grid g4">
+        <div class="card"><div class="ico"><i class="fa-solid fa-seedling"></i></div><h3>Direct Sourcing</h3><p>Produce taken straight from farms and trusted growers.</p></div>
+        <div class="card"><div class="ico"><i class="fa-solid fa-magnifying-glass-chart"></i></div><h3>Strict Grading</h3><p>Sorted by size, colour and quality before packing.</p></div>
+        <div class="card"><div class="ico"><i class="fa-solid fa-box"></i></div><h3>Export Packaging</h3><p>Packed to suit your market and shipping needs.</p></div>
+        <div class="card"><div class="ico"><i class="fa-solid fa-ship"></i></div><h3>On-Time Shipping</h3><p>Reliable logistics and clear shipping documentation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) ABOUT -->
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2 class="title">About Parees Exim</h2><div class="bar"></div>
+        <p>Parees Exim is an India-based agri export company connecting Indian farmers with importers across the globe. We focus on three product lines — Pomegranate, Spices and Onions — and on doing the basics right: consistent quality, honest communication and dependable delivery.</p>
+        <p>Whether you need a single container or a regular supply programme, our team handles sourcing, grading, packing and export paperwork so you can buy with confidence.</p>
+        <a href="#contact" class="btn btn-gold">Talk to Us</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>3</b><span>Product Lines</span></div>
+        <div class="stat"><b>6</b><span>Products</span></div>
+        <div class="stat"><b>100%</b><span>Indian Origin</span></div>
+        <div class="stat"><b>Bulk</b><span>&amp; Container Orders</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) OUR PRODUCTS (3 independent pages) -->
+  <section id="products" class="alt">
+    <div class="wrap">
+      <h2 class="title">Our Products</h2><div class="bar"></div>
+      <p class="lead">Three product pages — tap any one to see varieties, specifications and to send an enquiry.</p>
+      <div class="grid g3">
+        <a class="pcard" href="#pomegranate">
+          <div class="pimg c-pom"><i class="fa-solid fa-apple-whole"></i></div>
+          <div class="pbody"><h3>Pomegranate</h3><p>Deep-red, juicy and sweet — graded fresh fruit for premium markets.</p><span class="more">View Product Page <i class="fa-solid fa-arrow-right-long"></i></span></div>
+        </a>
+        <a class="pcard" href="#spices">
+          <div class="pimg c-spi"><i class="fa-solid fa-pepper-hot"></i></div>
+          <div class="pbody"><h3>Spices</h3><p>Turmeric, Red Chilli and Ginger — aromatic, vibrant and export-ready.</p><span class="more">View Product Page <i class="fa-solid fa-arrow-right-long"></i></span></div>
+        </a>
+        <a class="pcard" href="#onion">
+          <div class="pimg c-oni"><i class="fa-solid fa-circle-dot"></i></div>
+          <div class="pbody"><h3>Onion</h3><p>Red Onion and White Onion in export grades, sourced in bulk.</p><span class="more">View Product Page <i class="fa-solid fa-arrow-right-long"></i></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) QUALITY & PACKAGING -->
+  <section id="quality">
+    <div class="wrap">
+      <h2 class="title">Quality &amp; Packaging</h2><div class="bar"></div>
+      <p class="lead">Every shipment goes through the same simple process, from the farm to the container.</p>
+      <div class="grid g4 steps">
+        <div class="card"><h3>Farm Selection</h3><p>Produce chosen from trusted growers at the right maturity.</p></div>
+        <div class="card"><h3>Grading &amp; Sorting</h3><p>Graded by size, colour and condition; damaged pieces removed.</p></div>
+        <div class="card"><h3>Packing</h3><p>Packed in the bag or carton type your market prefers.</p></div>
+        <div class="card"><h3>Inspection &amp; Loading</h3><p>Final check before loading and dispatch with documents.</p></div>
+      </div>
+      <div class="pack">
+        <span><i class="fa-solid fa-bag-shopping"></i>PP Bags</span>
+        <span><i class="fa-solid fa-bag-shopping"></i>Mesh Bags</span>
+        <span><i class="fa-solid fa-bag-shopping"></i>Jute Bags</span>
+        <span><i class="fa-solid fa-box"></i>Corrugated Cartons</span>
+        <span><i class="fa-solid fa-tag"></i>Custom Branding / Private Label</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) GLOBAL EXPORT MARKETS -->
+  <section id="markets" class="alt">
+    <div class="wrap">
+      <h2 class="title">Global Export Markets</h2><div class="bar"></div>
+      <p class="lead">We ship to importers and wholesalers across multiple regions. Don't see your country? Ask us — we'll arrange it.</p>
+      <div class="grid g4">
+        <div class="card region"><h3><i class="fa-solid fa-mosque"></i>Middle East</h3><div class="chips"><span>UAE</span><span>Saudi Arabia</span><span>Oman</span><span>Qatar</span></div></div>
+        <div class="card region"><h3><i class="fa-solid fa-earth-asia"></i>Asia</h3><div class="chips"><span>Bangladesh</span><span>Sri Lanka</span><span>Malaysia</span><span>Nepal</span></div></div>
+        <div class="card region"><h3><i class="fa-solid fa-earth-europe"></i>Europe</h3><div class="chips"><span>Netherlands</span><span>UK</span><span>Germany</span></div></div>
+        <div class="card region"><h3><i class="fa-solid fa-earth-africa"></i>Africa &amp; Others</h3><div class="chips"><span>Kenya</span><span>South Africa</span><span>Russia</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6) CONTACT & WHATSAPP ENQUIRY -->
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="title">Contact &amp; WhatsApp Enquiry</h2><div class="bar"></div>
+      <p class="lead">Fill the form and it opens WhatsApp with your enquiry ready to send.</p>
+      <div class="contact">
+        <div class="cinfo">
+          <h3>Parees Exim</h3>
+          <p><i class="fa-brands fa-whatsapp"></i> WhatsApp: <span data-wa-text></span></p>
+          <p><i class="fa-solid fa-envelope"></i> Email: your@email.com</p>
+          <p><i class="fa-solid fa-location-dot"></i> India</p>
+          <a href="#" class="btn btn-wa" data-wa="Hello Parees Exim, I want to enquire about your products."><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+        </div>
+        <form class="card" id="enquiry-form">
+          <div class="row2">
+            <input class="fc" name="name" placeholder="Your name" required>
+            <input class="fc" name="country" placeholder="Country" required>
+          </div>
+          <select class="fc" name="product" id="product-select" required>
+            <option value="">Select product</option>
+          </select>
+          <div class="row2">
+            <input class="fc" name="qty" placeholder="Quantity (e.g. 1 container / 20 MT)">
+            <input class="fc" name="phone" placeholder="Phone / WhatsApp">
+          </div>
+          <textarea class="fc" name="message" placeholder="Your requirement..."></textarea>
+          <button type="submit" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i> Send on WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ PRODUCT PAGE (rendered by script.js for #pomegranate / #spices / #onion) ============ -->
+<main id="product-view"></main>
+
+<footer>© <span id="yr"></span> Parees Exim. All rights reserved.</footer>
+<a href="#" class="wa-float" data-wa="Hello Parees Exim, I want to enquire about your products." aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script src="script.js"></script>
 </body>
 </html>
